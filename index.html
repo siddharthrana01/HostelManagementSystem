@@ -1,0 +1,524 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#263b49">
+  <title>Hostel Hub | Management Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+  <main class="login-screen" id="loginScreen">
+    <section class="login-card">
+      <div class="login-brand"><span class="brand-mark"><i class="fa-solid fa-building-user"></i></span><span>Hostel <b>Hub</b></span></div>
+      <div id="loginHeader">
+        <p class="login-kicker">HOSTEL MANAGEMENT PORTAL</p>
+        <h1>Welcome back</h1>
+        <p class="login-subtitle">Sign in with your email or Hostel Hub username.</p>
+      </div>
+      <form id="loginForm">
+        <label>Email or username<input id="loginUsername" name="username" autocomplete="username" required placeholder="name@gmail.com or username"></label>
+        <label>Password<input id="loginPassword" name="password" type="password" autocomplete="current-password" required placeholder="Enter password"></label>
+        <p class="login-error hidden" id="loginError" role="alert"></p>
+        <button class="button button-primary login-submit" id="loginSubmit" type="submit"><i class="fa-solid fa-arrow-right-to-bracket"></i> Sign in</button>
+      </form>
+      <p class="auth-switch" id="loginSwitch">New here? <button type="button" id="showRegister">Create an account</button></p>
+      <section class="hidden" id="registerPanel">
+        <p class="login-kicker signup-kicker">GET STARTED</p>
+        <h1>Create your account</h1>
+        <p class="login-subtitle">Register to access the hostel workspace.</p>
+        <form id="registerForm">
+          <label>Full name<input id="registerName" name="displayName" autocomplete="name" required minlength="2" maxlength="80" placeholder="Enter your name"></label>
+          <label>Gmail or username<input id="registerUsername" name="username" autocomplete="username" required minlength="3" maxlength="40" pattern="[A-Za-z0-9._@+-]+" placeholder="name@gmail.com or choose a username"></label>
+          <small class="field-help">Email addresses are accepted. Use your Hostel Hub password; Google sign-in is not connected.</small>
+          <label>Password<input id="registerPassword" name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="72" placeholder="At least 8 characters"></label>
+          <p class="login-error hidden" id="registerError" role="alert"></p>
+          <button class="button button-primary login-submit" id="registerSubmit" type="submit"><i class="fa-solid fa-user-plus"></i> Create account</button>
+        </form>
+        <p class="auth-switch">Already registered? <button type="button" id="showLogin">Sign in</button></p>
+        <p class="signup-role-note"><i class="fa-solid fa-shield-halved"></i> Student accounts have view-only access. Admin assigns Staff access.</p>
+      </section>
+      <div class="demo-logins">
+        <span>DEMO ACCOUNTS</span>
+        <div>
+          <button type="button" data-demo-user="admin" data-demo-password="admin123"><strong>Admin</strong><small>admin / admin123</small></button>
+          <button type="button" data-demo-user="staff" data-demo-password="staff123"><strong>Staff</strong><small>staff / staff123</small></button>
+          <button type="button" data-demo-user="student" data-demo-password="student123"><strong>Student</strong><small>student / student123</small></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="app-shell hidden" id="appShell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <span class="brand-mark"><i class="fa-solid fa-building-user"></i></span>
+        <span>Hostel <b>Hub</b></span>
+      </div>
+
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav-menu">
+        <button class="nav-link active" data-page="dashboard"><i class="fa-solid fa-house"></i><span>Dashboard</span></button>
+        <button class="nav-link hidden" data-page="profile" id="profileNav"><i class="fa-solid fa-user"></i><span>Profile</span></button>
+        <button class="nav-link" data-page="students"><i class="fa-solid fa-users"></i><span>Students</span><span class="nav-count" id="studentNavCount">0</span></button>
+        <button class="nav-link" data-page="rooms"><i class="fa-solid fa-bed"></i><span>Rooms</span></button>
+        <button class="nav-link" data-page="attendance"><i class="fa-solid fa-clipboard-user"></i><span>Attendance</span></button>
+        <button class="nav-link" data-page="mess"><i class="fa-solid fa-utensils"></i><span>Mess</span></button>
+        <button class="nav-link" data-page="notices"><i class="fa-solid fa-bullhorn"></i><span>Notices</span></button>
+        <button class="nav-link" data-page="reports"><i class="fa-solid fa-chart-column"></i><span>Reports</span></button>
+        <button class="nav-link" data-page="payments"><i class="fa-solid fa-wallet"></i><span>Payments</span></button>
+        <button class="nav-link hidden" data-page="studentPortal" id="studentPortalNav"><i class="fa-solid fa-id-card"></i><span>Requests</span></button>
+        <button class="nav-link" data-page="complaints"><i class="fa-solid fa-circle-exclamation"></i><span>Complaints</span><span class="nav-count" id="complaintNavCount">0</span></button>
+        <button class="nav-link" data-page="staff"><i class="fa-solid fa-user-tie"></i><span>Staff</span></button>
+      </nav>
+
+      <div class="side-label side-label-bottom">PREFERENCES</div>
+      <nav class="nav-menu">
+        <button class="nav-link" data-page="settings"><i class="fa-solid fa-gear"></i><span>Settings</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="help-icon"><i class="fa-regular fa-life-ring"></i></div>
+        <div>
+          <strong>Need some help?</strong>
+          <p>Manage your hostel with ease.</p>
+        </div>
+      </div>
+      <div class="sidebar-credit">HOSTEL HUB <span>â€¢</span> ADMIN PORTAL</div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button mobile-menu" id="mobileMenu" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+          <div class="breadcrumb">
+            <span>Workspace</span>
+            <i class="fa-solid fa-chevron-right"></i>
+            <strong id="breadcrumbTitle">Dashboard</strong>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <label class="global-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="globalSearch" placeholder="Search anything..." autocomplete="off">
+          </label>
+          <button class="icon-button theme-toggle" id="themeToggle" aria-label="Toggle dark mode"><i class="fa-regular fa-moon"></i></button>
+          <button class="icon-button notification-button" id="notificationButton" aria-label="Notifications"><i class="fa-regular fa-bell"></i><span></span></button>
+
+          <div class="profile-menu">
+            <div class="avatar">AD</div>
+            <div class="profile-copy">
+              <strong id="adminName">Admin</strong>
+              <small id="userRole">Administrator</small>
+            </div>
+            <button class="icon-button profile-chevron" id="profileButton" aria-label="Profile menu"><i class="fa-solid fa-chevron-down"></i></button>
+            <div class="profile-dropdown hidden" id="profileDropdown">
+              <button id="editProfile"><i class="fa-regular fa-user"></i> Edit profile</button>
+              <button id="logoutButton"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sign out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <div class="notice-box hidden" id="noStaffModules"><i class="fa-solid fa-circle-info"></i><span>Admin has not assigned any module permissions to this Staff account yet.</span></div>
+        <section class="page-section" id="page-dashboard">
+          <div class="welcome-row">
+            <div>
+              <div class="eyebrow"><span class="live-dot"></span> OVERVIEW <span class="eyebrow-date" id="todayDate"></span></div>
+              <h1>Dashboard Overview</h1>
+              <p class="page-subtitle">Hereâ€™s whatâ€™s happening at your hostel today.</p>
+            </div>
+            <button class="button button-primary" id="quickAddButton"><i class="fa-solid fa-plus"></i> Quick Add <i class="fa-solid fa-chevron-down small-chevron"></i></button>
+          </div>
+
+          <section class="hidden" id="studentDashboard"></section>
+          <section class="panel staff-task-panel hidden" id="staffTasksPanel">
+            <div class="panel-heading"><div><h2>My Assigned Tasks</h2><p>Update progress on work assigned by Admin.</p></div></div>
+            <div class="staff-task-list" id="staffTaskList"></div>
+          </section>
+          <div class="stats-grid" id="dashboardGlobalStats">
+            <article class="stat-card">
+              <div class="stat-top"><div class="stat-icon blue"><i class="fa-solid fa-users"></i></div><span class="stat-tag tag-blue">Students</span></div>
+              <div class="stat-label">Total Students</div>
+              <div class="stat-bottom"><strong id="totalStudents">0</strong><span class="stat-foot">Registered residents</span></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><div class="stat-icon violet"><i class="fa-solid fa-bed"></i></div><span class="stat-tag tag-violet">Capacity</span></div>
+              <div class="stat-label">Occupied Rooms</div>
+              <div class="stat-bottom"><strong id="occupiedRooms">0/0</strong><span class="stat-foot" id="occupancyFoot">0% occupancy</span></div>
+              <div class="mini-progress"><span id="occupancyProgress"></span></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><div class="stat-icon amber"><i class="fa-solid fa-indian-rupee-sign"></i></div><span class="stat-tag tag-amber">Due</span></div>
+              <div class="stat-label">Pending Payments</div>
+              <div class="stat-bottom"><strong id="pendingPayments">â‚¹0</strong><span class="stat-foot" id="pendingFoot">0 unpaid records</span></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><div class="stat-icon rose"><i class="fa-solid fa-triangle-exclamation"></i></div><span class="stat-tag tag-rose">Attention</span></div>
+              <div class="stat-label">Active Complaints</div>
+              <div class="stat-bottom"><strong id="activeComplaints">0</strong><span class="stat-foot">Needs follow-up</span></div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid" id="dashboardGlobalGrid">
+            <article class="panel occupancy-panel">
+              <div class="panel-heading">
+                <div><h2>Room Occupancy</h2><p>Current bed allocation overview</p></div>
+                <button class="text-button" data-goto="rooms">View rooms <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+              <div class="occupancy-body">
+                <div class="donut-wrap">
+                  <div class="donut" id="occupancyDonut">
+                    <div class="donut-center"><strong id="donutPercent">0%</strong><span>Occupied</span></div>
+                  </div>
+                </div>
+                <div class="legend">
+                  <div><span class="legend-dot occupied-dot"></span><span>Occupied beds</span><strong id="occupiedLegend">0</strong></div>
+                  <div><span class="legend-dot available-dot"></span><span>Available beds</span><strong id="availableLegend">0</strong></div>
+                  <div><span class="legend-dot maintenance-dot"></span><span>Rooms</span><strong id="roomsLegend">0</strong></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel payments-panel">
+              <div class="panel-heading">
+                <div><h2>Payment Summary</h2><p>Recorded fee collection</p></div>
+                <button class="text-button" data-goto="payments">View all <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+              <div class="payment-total">
+                <span>Total collected</span>
+                <strong id="collectedTotal">â‚¹0</strong>
+                <span class="payment-period"><i class="fa-solid fa-circle-check"></i> All recorded payments</span>
+              </div>
+              <div class="payment-bar"><span id="paidBar"></span><span id="dueBar"></span></div>
+              <div class="payment-legend">
+                <span><i class="legend-dot occupied-dot"></i> Paid <b id="paidAmount">â‚¹0</b></span>
+                <span><i class="legend-dot due-dot"></i> Pending <b id="dueAmount">â‚¹0</b></span>
+              </div>
+            </article>
+          </div>
+
+          <article class="panel activity-panel" id="dashboardGlobalActivity">
+            <div class="panel-heading">
+              <div><h2>Recent Activity</h2><p>Latest updates from your hostel</p></div>
+              <span class="activity-live"><span class="live-dot"></span> Live overview</span>
+            </div>
+            <div id="recentActivity" class="activity-list"></div>
+          </article>
+
+          <div class="dashboard-bottom" id="dashboardGlobalBottom">
+            <article class="panel">
+              <div class="panel-heading">
+                <div><h2>Recently Added Students</h2><p>Latest resident registrations</p></div>
+                <button class="text-button" data-goto="students">View all <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+              <div id="recentStudents"></div>
+            </article>
+            <article class="panel shortcuts-panel">
+              <div class="panel-heading"><div><h2>Quick Actions</h2><p>Common tasks in one place</p></div></div>
+              <div class="shortcut-grid">
+                <button data-quick="students"><i class="fa-solid fa-user-plus"></i><span>Add student</span></button>
+                <button data-quick="rooms"><i class="fa-solid fa-bed"></i><span>Add room</span></button>
+                <button data-quick="payments"><i class="fa-solid fa-money-bill-wave"></i><span>Record payment</span></button>
+                <button data-quick="complaints"><i class="fa-solid fa-message"></i><span>New complaint</span></button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="page-section hidden" id="page-profile">
+          <div class="section-header"><div><div class="eyebrow">MY ACCOUNT</div><h1>My Profile</h1><p class="page-subtitle">View your student record and request profile corrections.</p></div></div>
+          <div class="panel student-profile-panel" id="studentProfileInfo"></div>
+          <form class="panel student-request-form student-self-service hidden" id="studentProfileRequestForm"><h2>Request a profile update</h2><p>Describe the details that need correction. Admin will review the request.</p><label>Requested changes<textarea id="studentProfileRequestDetails" required maxlength="1000" placeholder="Example: Update phone number from ... to ..."></textarea></label><button class="button button-primary" type="submit">Send profile request</button></form>
+        </section>
+
+        <section class="page-section hidden" id="page-students">
+          <div class="section-header">
+            <div><div class="eyebrow">RESIDENT MANAGEMENT</div><h1>Students</h1><p class="page-subtitle">Manage registrations and resident details.</p></div>
+            <button class="button button-primary" data-add="students"><i class="fa-solid fa-plus"></i> Add Student</button>
+          </div>
+          <div class="panel table-panel">
+            <div class="table-toolbar">
+              <div class="table-title"><h2>All Students</h2><span class="count-pill" id="studentsCount">0</span></div>
+              <label class="table-search"><i class="fa-solid fa-magnifying-glass"></i><input data-search="students" placeholder="Search students..."></label>
+            </div>
+            <div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>STUDENT ID</th><th>ROOM</th><th>PHONE</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="studentsTable"></tbody></table></div>
+          </div>
+        </section>
+
+        <section class="page-section hidden" id="page-rooms">
+          <div class="section-header">
+            <div><div class="eyebrow">ACCOMMODATION</div><h1>Rooms</h1><p class="page-subtitle">Track room availability and allocations.</p></div>
+            <button class="button button-primary" data-add="rooms"><i class="fa-solid fa-plus"></i> Add Room</button>
+          </div>
+          <div class="room-summary" id="roomSummary"></div>
+          <div class="room-grid" id="roomGrid"></div>
+        </section>
+
+        <section class="page-section hidden" id="page-attendance">
+          <div class="section-header">
+            <div><div class="eyebrow">RESIDENT MANAGEMENT</div><h1>Attendance</h1><p class="page-subtitle">View and save each student's daily attendance.</p></div>
+          </div>
+          <div class="panel attendance-toolbar">
+            <div><h2>Daily Attendance</h2><p>Choose a date, mark each student present or absent, then save.</p></div>
+            <label>Date<input id="attendanceDate" type="date" aria-label="Attendance date"></label>
+          </div>
+          <div class="room-summary attendance-summary" id="attendanceSummary"></div>
+          <div class="panel table-panel attendance-records-panel">
+            <div class="table-toolbar attendance-records-toolbar">
+              <div class="table-title"><div><h2>Attendance Records</h2><p>Student-wise attendance for the selected date.</p></div><span class="count-pill" id="attendanceCount">0</span></div>
+              <div class="attendance-actions">
+                <button class="button button-secondary" id="downloadAttendance"><i class="fa-solid fa-file-csv"></i> Download CSV</button>
+                <button class="button button-primary" id="saveAttendanceButton"><i class="fa-solid fa-floppy-disk"></i> Save Attendance</button>
+              </div>
+            </div>
+            <div class="table-wrap"><table><thead><tr><th>STUDENT ID</th><th>NAME</th><th>ROOM</th><th>STATUS</th></tr></thead><tbody id="attendanceTable"></tbody></table></div>
+          </div>
+          <div class="panel table-panel staff-entry-exit-panel" id="staffEntryExitPanel">
+            <div class="table-toolbar"><div class="table-title"><div><h2>Hostel entry / exit register</h2><p>Record student movement at the hostel gate.</p></div></div></div>
+            <form id="entryExitForm" class="attendance-toolbar"><label>Student<select id="entryExitStudent" required></select></label><label>Movement<select id="entryExitDirection"><option value="ENTRY">Entry</option><option value="EXIT">Exit</option></select></label><label>Note<input id="entryExitNote" maxlength="160" placeholder="Optional note"></label><button class="button button-primary" type="submit">Record movement</button></form>
+            <div class="table-wrap"><table><thead><tr><th>TIME</th><th>STUDENT</th><th>MOVEMENT</th><th>NOTE</th></tr></thead><tbody id="entryExitTable"></tbody></table></div>
+          </div>
+        </section>
+
+        <section class="page-section hidden" id="page-payments">
+          <div class="section-header">
+            <div><div class="eyebrow">FEE MANAGEMENT</div><h1>Payments</h1><p class="page-subtitle">Record payments and monitor outstanding balances.</p></div>
+            <button class="button button-primary" data-add="payments"><i class="fa-solid fa-plus"></i> Record Payment</button>
+          </div>
+          <form class="panel student-request-form student-pay-panel hidden" id="studentPaymentForm"><div class="student-pay-heading"><span class="stat-icon blue"><i class="fa-solid fa-indian-rupee-sign"></i></span><div><h2>Pay Hostel Fees</h2><p>Enter the amount and payment reference to submit it to Admin for verification.</p></div></div><label>Amount (₹)<input id="paymentRequestAmount" type="number" min="1" required placeholder="Enter amount"></label><label>Payment reference / note<input id="paymentRequestNote" maxlength="160" required placeholder="Transaction reference or payment note"></label><p class="payment-verification-note">Online payment is not connected. Submitting these details does not process or confirm a transaction.</p><button class="button button-primary" type="submit"><i class="fa-solid fa-paper-plane"></i> Submit payment details</button></form>
+          <div class="stats-grid compact-stats">
+            <article class="stat-card"><div class="stat-icon blue"><i class="fa-solid fa-indian-rupee-sign"></i></div><div class="stat-label">Collected</div><div class="stat-bottom"><strong id="paymentsCollected">â‚¹0</strong></div></article>
+            <article class="stat-card"><div class="stat-icon amber"><i class="fa-solid fa-hourglass-half"></i></div><div class="stat-label">Pending</div><div class="stat-bottom"><strong id="paymentsPending">â‚¹0</strong></div></article>
+            <article class="stat-card"><div class="stat-icon violet"><i class="fa-solid fa-receipt"></i></div><div class="stat-label">Records</div><div class="stat-bottom"><strong id="paymentsRecords">0</strong></div></article>
+            <article class="stat-card"><div class="stat-icon rose"><i class="fa-solid fa-calendar-xmark"></i></div><div class="stat-label">Unpaid</div><div class="stat-bottom"><strong id="paymentsUnpaid">0</strong></div></article>
+          </div>
+          <div class="panel table-panel">
+            <div class="table-toolbar">
+              <div class="table-title"><h2>Payment Records</h2></div>
+              <label class="table-search"><i class="fa-solid fa-magnifying-glass"></i><input data-search="payments" placeholder="Search payments..."></label>
+            </div>
+            <div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>DESCRIPTION</th><th>AMOUNT</th><th>PAYMENT DATE</th><th>DUE DATE</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="paymentsTable"></tbody></table></div>
+          </div>
+        </section>
+
+        <section class="page-section hidden" id="page-studentPortal">
+          <div class="section-header"><div><div class="eyebrow" id="requestsPageEyebrow">STUDENT SERVICES</div><h1>Requests</h1><p class="page-subtitle" id="requestsPageSubtitle">Track complaint and payment request updates.</p></div></div>
+          <form class="panel staff-request-form hidden" id="staffRequestForm">
+            <div class="request-form-heading">
+              <span class="request-form-icon" aria-hidden="true"><i class="fa-solid fa-paper-plane"></i></span>
+              <div>
+                <div class="eyebrow">STAFF SUPPORT</div>
+                <h2>Send a request to Admin</h2>
+                <p>Report an attendance correction, room maintenance issue, or mess problem.</p>
+              </div>
+            </div>
+            <div class="request-form-fields">
+              <label for="staffRequestType">Request type
+                <select id="staffRequestType">
+                  <option value="ATTENDANCE_CORRECTION">Attendance correction</option>
+                  <option value="ROOM_MAINTENANCE">Room maintenance</option>
+                  <option value="MESS_COMPLAINT">Mess problem</option>
+                </select>
+              </label>
+              <label for="staffRequestDetails">Details
+                <textarea id="staffRequestDetails" required maxlength="1000" placeholder="Describe the issue and include the relevant date, student, or room..."></textarea>
+              </label>
+            </div>
+            <div class="request-form-footer">
+              <span><i class="fa-solid fa-lock"></i> Only Admin can view and process this request.</span>
+              <button class="button button-primary" type="submit"><i class="fa-solid fa-paper-plane"></i> Send request</button>
+            </div>
+          </form>
+          <form class="panel student-request-form student-application-form hidden" id="studentApplicationForm"><h2>Apply to the hostel</h2><p>Send your course, preferred room and move-in details to Admin.</p><label>Application details<textarea id="applicationDetails" required maxlength="1000" placeholder="Course, year, preferred room type, move-in date..."></textarea></label><button class="button button-primary" type="submit"><i class="fa-solid fa-paper-plane"></i> Submit application</button></form>
+          <form class="panel student-request-form student-self-service hidden" id="studentRequestForm"><h2>Room change or leave request</h2><div class="student-complaint-fields"><label>Request type<select id="studentRequestType"><option value="ROOM_CHANGE">Room change</option><option value="LEAVE">Leave request</option></select></label><label>Details<textarea id="studentRequestDetails" required maxlength="1000" placeholder="Preferred room, leave dates, reason..."></textarea></label></div><button class="button button-primary" type="submit">Send request</button></form>
+          <div class="panel table-panel student-requests-panel">
+            <div class="table-toolbar">
+              <div class="table-title">
+                <span class="requests-list-icon" aria-hidden="true"><i class="fa-solid fa-list-check"></i></span>
+                <div><h2>Requests and status</h2><p>Follow updates and review the latest activity.</p></div>
+                <span class="count-pill" id="requestCountBadge">0 requests</span>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="requests-table"><thead><tr><th>STUDENT</th><th>TYPE</th><th>DETAILS</th><th>SUBMITTED</th><th>STATUS</th></tr></thead><tbody id="studentRequestsTable"></tbody></table>
+            </div>
+          </div>
+        </section>
+
+        <section class="page-section hidden" id="page-mess">
+          <div class="section-header">
+            <div><div class="eyebrow">MEALS & DINING</div><h1>Mess Management</h1><p class="page-subtitle">Plan daily meals and track student meal attendance.</p></div>
+            <button class="button button-primary" data-add="messMenu"><i class="fa-solid fa-plus"></i> Add Menu</button>
+          </div>
+          <div class="panel attendance-toolbar">
+            <div><h2>Meal Attendance</h2><p>Mark residents who are taking meals for the selected day.</p></div>
+            <label>Date<input id="messDate" type="date" aria-label="Mess attendance date"></label>
+          </div>
+          <div class="room-summary attendance-summary" id="messSummary"></div>
+          <div class="panel table-panel attendance-records-panel">
+            <div class="table-toolbar attendance-records-toolbar"><div class="table-title"><div><h2>Residents</h2><p>Meal attendance for the selected date.</p></div></div><div class="attendance-actions"><button class="button button-secondary" id="markAllMeals"><i class="fa-solid fa-check-double"></i> Mark all</button><button class="button button-primary" id="saveMessAttendance"><i class="fa-solid fa-check"></i> Save attendance</button></div></div>
+            <div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>ROOM</th><th>BREAKFAST</th><th>LUNCH</th><th>DINNER</th></tr></thead><tbody id="messAttendanceTable"></tbody></table></div>
+          </div>
+          <div class="panel table-panel mess-menu-panel">
+            <div class="table-toolbar"><div class="table-title"><div><h2>Daily Menu</h2><p>Menu plan by date and meal.</p></div><span class="count-pill" id="messMenuCount">0</span></div></div>
+            <div class="table-wrap"><table><thead><tr><th>DATE</th><th>MEAL</th><th>MENU</th><th>ACTIONS</th></tr></thead><tbody id="messMenuTable"></tbody></table></div>
+          </div>
+        </section>
+
+        <section class="page-section hidden" id="page-complaints">
+          <div class="section-header">
+            <div><div class="eyebrow">SUPPORT & MAINTENANCE</div><h1>Complaints</h1><p class="page-subtitle">Review and resolve resident issues.</p></div>
+            <button class="button button-primary" data-add="complaints"><i class="fa-solid fa-plus"></i> Add Complaint</button>
+          </div>
+          <form class="panel student-request-form student-self-service hidden" id="studentComplaintForm"><h2>Submit a complaint</h2><p>Send an issue to the hostel admin. You can track its status here.</p><div class="student-complaint-fields"><label>Title<input id="studentComplaintTitle" required maxlength="120" placeholder="Brief issue summary"></label><label>Category<select id="studentComplaintCategory"><option>Maintenance</option><option>Cleanliness</option><option>Internet</option><option>Security</option><option>Food</option><option>Other</option></select></label></div><label>Description<textarea id="studentComplaintDescription" required maxlength="1000" placeholder="Describe the issue..."></textarea></label><button class="button button-primary" type="submit"><i class="fa-solid fa-paper-plane"></i> Submit complaint</button></form>
+          <div class="complaint-grid" id="complaintGrid"></div>
+        </section>
+
+        <section class="page-section hidden" id="page-notices">
+          <div class="section-header">
+            <div><div class="eyebrow">HOSTEL UPDATES</div><h1>Notices</h1><p class="page-subtitle">Important announcements for hostel residents.</p></div>
+            <button class="button button-primary" data-add="notices"><i class="fa-solid fa-plus"></i> Add Notice</button>
+          </div>
+          <form class="panel staff-emergency-notice-form hidden" id="staffEmergencyNoticeForm">
+            <div class="notice-request-heading">
+              <span class="notice-request-icon" aria-hidden="true"><i class="fa-solid fa-bullhorn"></i></span>
+              <div>
+                <div class="eyebrow">STAFF ANNOUNCEMENT</div>
+                <h2>Request notice approval</h2>
+                <p>Share an important update with residents. An Admin will review it before it is published.</p>
+              </div>
+              <span class="notice-approval-badge"><i class="fa-solid fa-shield-halved"></i> Admin approval required</span>
+            </div>
+            <div class="notice-request-fields">
+              <label for="emergencyNoticeTitle">Notice title
+                <input id="emergencyNoticeTitle" required maxlength="100" placeholder="e.g. Water supply maintenance">
+              </label>
+              <label for="emergencyNoticeMessage">Message
+                <textarea id="emergencyNoticeMessage" required maxlength="1000" placeholder="Write the details residents need to know..."></textarea>
+              </label>
+            </div>
+            <div class="notice-request-footer">
+              <span><i class="fa-regular fa-circle-check"></i> Your notice will be published after Admin approval.</span>
+              <button class="button button-primary" type="submit"><i class="fa-solid fa-paper-plane"></i> Send for approval</button>
+            </div>
+          </form>
+          <div class="notice-grid" id="noticeGrid"></div>
+        </section>
+
+        <section class="page-section hidden" id="page-staff">
+          <div class="section-header">
+            <div><div class="eyebrow">TEAM DIRECTORY</div><h1>Staff Management</h1><p class="page-subtitle">Create Staff login accounts and assign module-level access.</p></div>
+            <button class="button button-primary" id="newStaffButton"><i class="fa-solid fa-plus"></i> Add Staff</button>
+          </div>
+          <form class="panel staff-management-form" id="staffManagementForm">
+            <div class="panel-heading"><div><h2 id="staffFormTitle">Add Staff</h2><p>Staff contact details and login credentials.</p></div></div>
+            <input id="staffRecordId" type="hidden">
+            <div class="staff-form-grid">
+              <label>Full name<input id="staffFullName" required minlength="2" maxlength="80"></label>
+              <label>Email<input id="staffEmail" type="email" required maxlength="254"></label>
+              <label>Mobile number<input id="staffMobile" type="tel" required minlength="7" maxlength="20"></label>
+              <label>Designation<input id="staffDesignation" required maxlength="80" placeholder="e.g. Hostel Warden"></label>
+              <label>Staff role profile<select id="staffRoleKey" required></select></label>
+              <label>Login ID<input id="staffLoginId" required minlength="3" maxlength="40" pattern="[A-Za-z0-9._@+-]+"></label>
+              <label>Password<input id="staffPassword" type="password" minlength="8" maxlength="72" placeholder="Set a login password"></label>
+            </div>
+            <label class="staff-active-toggle"><input id="staffActive" type="checkbox" checked> Account Active</label>
+            <div class="staff-permission-table-wrap"><table class="staff-permission-table"><thead><tr><th>MODULE</th><th>VIEW</th><th>ADD</th><th>EDIT</th><th>DELETE</th><th>APPROVE</th><th>REJECT</th></tr></thead><tbody id="staffFormPermissionGrid"></tbody></table></div>
+            <div class="staff-form-actions"><button class="button button-primary" type="submit" id="staffSaveButton">Create Staff</button><button class="button button-secondary" type="button" id="cancelStaffEdit">Clear</button></div>
+          </form>
+          <div class="staff-directory-grid" id="staffDirectory"></div>
+          <section class="panel staff-permissions-panel hidden" id="staffPermissionPanel">
+            <div class="panel-heading"><div><div class="eyebrow">ASSIGN PERMISSIONS</div><h2 id="permissionStaffName">Staff Permissions</h2><p>Choose which actions this account can perform.</p></div><button class="button button-secondary" type="button" id="closeStaffPermissions">Close</button></div>
+            <input id="permissionStaffId" type="hidden">
+            <div class="staff-permission-table-wrap"><table class="staff-permission-table"><thead><tr><th>MODULE</th><th>VIEW</th><th>ADD</th><th>EDIT</th><th>DELETE</th><th>APPROVE</th><th>REJECT</th></tr></thead><tbody id="staffAssignPermissionGrid"></tbody></table></div>
+            <div class="staff-form-actions"><button class="button button-primary" type="button" id="saveStaffPermissions">Save Permissions</button><button class="button button-secondary" type="button" id="resetStaffPermissions">Reset Permissions</button></div>
+          </section>
+        </section>
+
+        <section class="page-section hidden" id="page-reports">
+          <div class="section-header">
+            <div><div class="eyebrow">HOSTEL INSIGHTS</div><h1>Reports</h1><p class="page-subtitle">Review attendance, payments and hostel activity by date.</p></div>
+          </div>
+          <div class="panel report-filter-bar">
+            <label>Report type<select id="reportType" aria-label="Select report type"></select></label>
+            <label>From<input id="reportStartDate" type="date"></label>
+            <label>To<input id="reportEndDate" type="date"></label>
+            <button class="button button-secondary" id="downloadReport"><i class="fa-solid fa-file-csv"></i> Download Report</button>
+          </div>
+          <div class="stats-grid compact-stats report-summary-grid" id="reportSummary"></div>
+          <div class="report-charts-grid">
+            <article class="panel report-chart-panel report-attendance-chart"><div class="panel-heading"><div><h2>Monthly Attendance</h2><p>Present student records by month</p></div></div><div class="report-month-chart" id="attendanceMonthlyChart"></div></article>
+            <article class="panel report-chart-panel report-payment-chart"><div class="panel-heading"><div><h2>Monthly Fee Collection</h2><p>Paid fees by month</p></div></div><div class="report-month-chart" id="paymentMonthlyChart"></div></article>
+          </div>
+          <div class="panel table-panel">
+            <div class="table-toolbar"><div class="table-title"><h2 id="reportDetailsTitle">All Report Details</h2><span class="count-pill" id="reportCount">0</span></div></div>
+            <div class="table-wrap"><table><thead><tr><th>TYPE</th><th>DATE</th><th>DETAILS</th><th>STATUS</th><th>AMOUNT</th></tr></thead><tbody id="reportTable"></tbody></table></div>
+          </div>
+        </section>
+
+        <section class="page-section hidden" id="page-settings">
+          <div class="section-header">
+            <div><div class="eyebrow">PREFERENCES</div><h1>Settings</h1><p class="page-subtitle">Personalize your Hostel Hub workspace.</p></div>
+          </div>
+          <div class="settings-grid">
+            <article class="panel settings-card">
+              <div class="settings-icon"><i class="fa-regular fa-building"></i></div>
+              <h2>Hostel Profile</h2>
+              <p>Set the name displayed throughout your dashboard.</p>
+              <div class="notice-box hidden" id="settingsReadOnlyNotice"><i class="fa-solid fa-circle-info"></i><span>You can view the hostel profile. Only an Admin can change these settings.</span></div>
+              <form id="hostelSettingsForm">
+                <label>Hostel name<input id="hostelNameInput" required maxlength="80"></label>
+                <label>Admin display name<input id="adminNameInput" required maxlength="40"></label>
+                <button class="button button-primary" type="submit">Save changes</button>
+              </form>
+            </article>
+            <article class="panel settings-card">
+              <div class="settings-icon"><i class="fa-solid fa-database"></i></div>
+              <h2>Data backup</h2>
+              <p>Choose the record type you want to download as a spreadsheet. You can also save a full JSON backup.</p>
+              <label for="exportRecordType">Record type</label>
+              <select id="exportRecordType" class="export-record-select" aria-label="Choose records to download"></select>
+              <div class="settings-actions">
+                <button class="button button-primary" id="downloadRecords"><i class="fa-solid fa-file-csv"></i> Download CSV</button>
+                <button class="button button-secondary" id="exportData"><i class="fa-solid fa-download"></i> Export JSON backup</button>
+              </div>
+              <div class="notice-box"><i class="fa-solid fa-circle-info"></i><span>Hostel records and settings are saved to the MySQL database connected to this server.</span></div>
+            </article>
+          </div>
+        </section>
+
+        <footer class="footer">
+          <span>Â© <span id="yearNow"></span> Hostel Hub</span>
+          <span>Made for simpler hostel operations <i class="fa-solid fa-heart"></i></span>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div><span class="modal-kicker">HOSTEL HUB</span><h2 id="modalTitle">Add record</h2></div>
+        <button class="icon-button" id="closeModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="recordForm">
+        <div class="modal-fields" id="modalFields"></div>
+        <div class="modal-footer">
+          <button type="button" class="button button-secondary" id="cancelModal">Cancel</button>
+          <button type="submit" class="button button-primary" id="saveRecord"><i class="fa-solid fa-check"></i> Save record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="app.js"></script>
+</body>
+</html>
